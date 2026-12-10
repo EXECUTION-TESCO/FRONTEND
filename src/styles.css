@@ -603,3 +603,8 @@ button.bn-link { background: none; border: 0; font: inherit; font-size: 11px; fo
 .act-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
 .act-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
 .act-tag { display: inline-flex; align-items: center; background: var(--accent-soft, #eef7e6); color: var(--accent-d, #2f6b12); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; }
+
+
+.auth-privacy{display:block;text-align:center;margin-top:14px;font-size:13px;font-weight:600;
+  color:#64748b;text-decoration:none;}
+.auth-privacy:hover{color:#4338ca;text-decoration:underline;}

@@ -86,6 +86,7 @@ export default function Login() {
             {setup && <label className="field"><span className="label">Phone (optional)</span><div className="ifield"><input value={f.phone} onChange={set('phone')} inputMode="tel" /></div></label>}
             {!setup && <label className="check small"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Remember Me</label>}
             <button className="btn primary block lg" disabled={busy || !f.username || !f.password}>{busy ? 'Please wait…' : setup ? 'Create Admin & Continue' : 'Login to Dashboard'}</button>
+            <a className="auth-privacy" href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
           </form>
         </section>
       </div>
