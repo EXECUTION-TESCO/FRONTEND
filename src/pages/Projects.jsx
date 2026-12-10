@@ -53,7 +53,7 @@ export default function Projects() {
         <div className="panel no-pad">
           <div className="table-wrap">
             <table className="table responsive">
-              <thead><tr><th>Project</th><th>Client</th><th>Assign Engineer</th><th>Priority</th><th>Status</th><th>Progress</th><th>Work Schedule</th><th>Last Update</th><th>Due</th><th /></tr></thead>
+              <thead><tr><th>Project</th><th>Client</th><th>Assign Engineer</th><th>Priority</th><th>Status</th><th>Work Schedule</th><th>Last Update</th><th>Due</th><th /></tr></thead>
               <tbody>
                 {data?.map((p) => (
                   <tr key={p.id} className="click" onClick={() => nav(`/projects/${p.id}`)}>
@@ -85,7 +85,7 @@ export default function Projects() {
                     </td>
                     <td data-label="Priority"><Badge value={p.priority} /></td>
                     <td data-label="Status"><Badge value={p.status} />{p.overdue && p.status !== 'Delayed' && <Badge value="Delayed" extra=" (overdue)" />}</td>
-                    <td data-label="Progress"><Progress value={p.progressPercent} /></td>
+                    
                     <td data-label="Work Schedule">{(() => {
                       const ws = p.workSchedule;
                       const acts = ws && Array.isArray(ws.activities) ? ws.activities.filter((a) => a && a.activity) : [];

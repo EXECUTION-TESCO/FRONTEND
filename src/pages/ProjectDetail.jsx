@@ -71,7 +71,6 @@ export default function ProjectDetail() {
             <div><span>Priority</span><Badge value={p.priority} /></div>
             <div><span>Total Value</span>{p.projectValue ? inr(p.projectValue) : <span className="muted">—</span>}</div>
             {(p.length > 0 || p.width > 0) && <div><span>Dimensions</span>{p.length || '—'} × {p.width || '—'} {p.unit || 'ft'}</div>}
-            <div><span>Progress</span><Progress value={p.progressPercent} /></div>
             <div><span>Start Date</span>{fmtDate(p.startDate)}</div>
             <div><span>Expected Completion</span>{fmtDate(p.expectedDate)}</div>
             <div><span>Total Updates</span>{p.reportCount}</div>

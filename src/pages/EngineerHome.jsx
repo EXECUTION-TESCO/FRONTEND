@@ -37,7 +37,7 @@ export default function EngineerHome() {
                 <div className="site-top"><strong>{p.name}</strong><Badge value={p.priority} /></div>
                 {p.location && <div className="muted small"><MapPin size={12} /> {p.location}</div>}
                 <div className="site-row"><Badge value={p.status} /> {p.overdue && <span className="small danger">Overdue · due {fmtDate(p.expectedDate)}</span>}</div>
-                <Progress value={p.progressPercent} />
+                
                 {p.instructions && <div className="small instr">📌 {p.instructions.slice(0, 120)}{p.instructions.length > 120 ? '…' : ''}</div>}
               </Link>
               <div className="site-foot">

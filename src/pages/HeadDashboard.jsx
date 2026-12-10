@@ -117,14 +117,14 @@ export default function HeadDashboard() {
         ) : (
           <div className="table-wrap">
             <table className="table responsive">
-              <thead><tr><th>Project</th><th>Engineer</th><th>Status</th><th>Progress</th><th>Last Update</th><th>Due</th></tr></thead>
+              <thead><tr><th>Project</th><th>Engineer</th><th>Status</th><th>Last Update</th><th>Due</th></tr></thead>
               <tbody>
                 {d.projects.filter((p) => p.status !== 'Completed').map((p) => (
                   <tr key={p.id} className="click" onClick={() => nav(`/projects/${p.id}`)}>
                     <td data-label="Project"><strong>{p.name}</strong>{p.location && <div className="muted small">{p.location}</div>}</td>
                     <td data-label="Engineer">{p.engineerName}</td>
                     <td data-label="Status"><Badge value={p.status} />{p.overdue && p.status !== 'Delayed' && <Badge value="Delayed" extra=" (overdue)" />}</td>
-                    <td data-label="Progress"><Progress value={p.progressPercent} /></td>
+                    
                     <td data-label="Last Update">{p.updatedToday ? <span className="ok">Today</span> : fmtDate(p.lastReportDate)}</td>
                     <td data-label="Due">{fmtDate(p.expectedDate)}</td>
                   </tr>
