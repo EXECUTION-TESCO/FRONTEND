@@ -10,7 +10,7 @@ import { ShareManager } from '../components/ScheduleShare.jsx';
 export default function WorkSchedulePage() {
   const { data: projects, error, loading, reload } = useApi('/projects');
   const [sel, setSel] = useState('');
-  const [tab, setTab] = useState('share');
+  const [tab, setTab] = useState('build');
   const list = Array.isArray(projects) ? projects : [];
   const project = list.find((p) => p.id === sel) || null;
 
@@ -21,8 +21,8 @@ export default function WorkSchedulePage() {
       </div>
 
       <div className="filters" style={{ marginBottom: 14 }}>
-        <button className={`chip ${tab === 'share' ? 'on' : ''}`} onClick={() => setTab('share')} style={{ padding: '7px 14px', borderRadius: 999, border: '1px solid #e2e8f0', background: tab === 'share' ? '#1e1b4b' : '#fff', color: tab === 'share' ? '#fff' : '#334155', cursor: 'pointer' }}>Share with team members</button>
         <button className={`chip ${tab === 'build' ? 'on' : ''}`} onClick={() => setTab('build')} style={{ padding: '7px 14px', borderRadius: 999, border: '1px solid #e2e8f0', background: tab === 'build' ? '#1e1b4b' : '#fff', color: tab === 'build' ? '#fff' : '#334155', cursor: 'pointer' }}>Build project schedule</button>
+        <button className={`chip ${tab === 'share' ? 'on' : ''}`} onClick={() => setTab('share')} style={{ padding: '7px 14px', borderRadius: 999, border: '1px solid #e2e8f0', background: tab === 'share' ? '#1e1b4b' : '#fff', color: tab === 'share' ? '#fff' : '#334155', cursor: 'pointer' }}>Share with team members</button>
       </div>
 
       {tab === 'share' && <ShareManager projects={list} />}
